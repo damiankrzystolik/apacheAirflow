@@ -1,0 +1,16 @@
+# Profil dbt dla kontenerów Airflow (odpowiednik ~/.dbt/profiles.yml z Windowsa).
+# Dane logowania z ../nbp_etl/.env (DB_USER / DB_PASS), host Oracle z docker-compose.
+dbt_nbp:
+  target: dev
+  outputs:
+    dev:
+      type: oracle
+      protocol: tcp
+      host: "{{ env_var('NBP_DB_HOST', 'host.docker.internal') }}"
+      port: 1521
+      service: FREEPDB1
+      database: FREEPDB1
+      user: "{{ env_var('DB_USER') }}"
+      password: "{{ env_var('DB_PASS') }}"
+      schema: nbp_app
+      threads: 1

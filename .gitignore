@@ -1,0 +1,7 @@
+.idea
+.venv
+.env
+notatki.txt
+logs/
+
+config/airflow.cfg
